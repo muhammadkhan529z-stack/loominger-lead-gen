@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "leadgen"
+version = "0.1.0"
+description = "Free, zero-API-key lead generation and qualification pipeline using OpenStreetMap Overpass API and polite website crawling."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12.3",
+    "dnspython>=2.6.1",
+    "httpx>=0.27.0",
+    "lxml>=5.2.0",
+    "pandas>=2.2.0",
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+js = [
+    "playwright>=1.44.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2.0",
+]
+
+[project.scripts]
+leadgen = "leadgen.cli:main"
+leadgen-ui = "leadgen.webui:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["leadgen"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

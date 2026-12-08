@@ -1,0 +1,176 @@
+# Lead Generation & Qualification Pipeline Configuration
+# Edit scoring weights, crawl politeness, and OSM industry mappings here.
+
+crawler:
+  user_agent: "LoomingerLeadGen/0.1 (Python; public-business-research)"
+  delay_min_seconds: 1.0
+  delay_max_seconds: 2.0
+  max_pages_per_site: 7
+  timeout_seconds: 15.0
+  max_retries: 3
+  backoff_base_seconds: 1.5
+  min_static_text_chars: 200
+  slow_load_ms: 3000
+  heavy_page_kb: 1500
+  copyright_max_age_years: 3
+  crawl_paths:
+    - "/"
+    - "/contact"
+    - "/contact-us"
+    - "/about"
+    - "/about-us"
+    - "/team"
+    - "/our-team"
+
+sources:
+  nominatim_url: "https://nominatim.openstreetmap.org/search"
+  overpass_url: "https://overpass-api.de/api/interpreter"
+  overpass_mirrors:
+    - "https://overpass.kumi.systems/api/interpreter"
+    - "https://lz4.overpass-api.de/api/interpreter"
+  overpass_timeout_seconds: 60
+
+scoring:
+  high_threshold: 50
+  medium_threshold: 25
+  weights:
+    ads: 25
+    no_chat: 20
+    no_crm: 15
+    weak_website: 15
+    no_booking_but_has_form: 5
+    decision_maker: 20
+    personal_email: 20
+    generic_email: 8
+
+service_hints:
+  erp_industries:
+    - manufacturing
+    - warehousing
+    - logistics
+    - distribution
+    - trucking
+  cv_industries:
+    - factories
+    - manufacturing
+    - retail
+    - security
+    - parking
+
+# Easily editable industry -> OpenStreetMap tag mapping.
+# Each entry is a list of {key: value} filters queried as an OR union in Overpass.
+# Use "*" as value to match any value for that tag key.
+industries:
+  logistics:
+    - office: logistics
+    - industrial: logistics
+    - office: transport
+    - industrial: transport
+    - industrial: warehouse
+    - building: warehouse
+    - amenity: freight_forwarding
+    - shop: storage_rental
+  warehousing:
+    - building: warehouse
+    - industrial: warehouse
+    - amenity: storage_rental
+    - shop: storage_rental
+  trucking:
+    - office: transport
+    - industrial: transport
+    - craft: truck_repair
+    - shop: truck
+    - office: logistics
+  distribution:
+    - industrial: distribution
+    - industrial: warehouse
+    - office: logistics
+  hvac:
+    - craft: hvac
+    - trade: hvac
+    - shop: hvac
+    - office: hvac
+    - craft: air_conditioning
+    - craft: heating
+  dental:
+    - amenity: dentist
+    - healthcare: dentist
+  real_estate:
+    - office: estate_agent
+    - office: real_estate
+    - office: property_management
+  restaurants:
+    - amenity: restaurant
+  manufacturing:
+    - man_made: works
+    - industrial: factory
+    - building: industrial
+  factories:
+    - industrial: factory
+    - man_made: works
+  retail:
+    - shop: "*"
+  security:
+    - office: security
+    - craft: locksmith
+    - shop: security
+  parking:
+    - amenity: parking
+  fintech_financial:
+    - office: financial
+    - office: financial_advisor
+    - office: insurance
+    - office: mortgage
+    - amenity: bank
+  healthcare_medspa_dental:
+    - amenity: clinic
+    - amenity: doctors
+    - amenity: dentist
+    - healthcare: clinic
+    - healthcare: doctor
+    - healthcare: dentist
+    - leisure: spa
+  b2b_saas_ai:
+    - office: it
+    - office: software
+    - office: telecommunication
+    - office: research
+  home_services:
+    - craft: hvac
+    - craft: roofer
+    - craft: electrician
+    - craft: plumber
+    - craft: builder
+    - office: construction
+    - shop: trade
+  energy_oil_gas_solar:
+    - office: energy_supplier
+    - office: oil
+    - office: gas
+    - industrial: oil
+    - industrial: gas
+    - craft: solar
+    - shop: solar
+  legal_accounting:
+    - office: lawyer
+    - office: attorney
+    - office: legal
+    - office: accountant
+    - office: tax_advisor
+  construction_commercial:
+    - office: construction
+    - office: architect
+    - office: engineer
+    - craft: builder
+    - industrial: construction
+  digital_marketing_agencies:
+    - office: advertising
+    - office: marketing
+    - office: graphic_design
+    - office: consulting
+    - office: media
+  venture_studios_accelerators:
+    - amenity: coworking_space
+    - office: coworking
+    - office: venture_capital
+    - office: research
